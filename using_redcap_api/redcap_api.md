@@ -212,7 +212,7 @@ An image below shows what you might see after steps 1-5, although your instituti
 
 ![New project form in REDCap.](media/new_project_from_xml.png)<!-- style = "border :1px solid rgb(var(--color-highlight)); max-width:800px;" -->
 
-6. At the bottom of the page, click **Create Project.**  It may take a few minutes to digest that giant XML file!
+6. At the bottom of the page, click **Create Project.** 
 
 Congratulations, now you have a project that you created, which means you have User Rights capabilities. That will come in handy in the next step.
 
