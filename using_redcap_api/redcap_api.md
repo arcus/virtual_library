@@ -200,9 +200,9 @@ Just because we're not going to break any of your data doesn't mean that it's ok
 
 </div>
 
-If you can't or don't want to use your own existing REDCap project, you can simply read through the steps, or you can clone a sample project included in this module.  The sample data have been taken data from the University of California, Irvine Machine Learning Repository, specifically, their dataset on [cervical cancer risk factors](https://archive.ics.uci.edu/ml/datasets/Cervical+cancer+%28Risk+Factors%29), and made that data into a REDCap project. Here are the steps to create a REDCap project using this data: 
+If you can't or don't want to use your own existing REDCap project, you can simply read through the steps, or you can clone a sample project included in this module. The sample data is a small subset of the University of California, Irvine Machine Learning Repository dataset on [cervical cancer risk factors](https://archive.ics.uci.edu/ml/datasets/Cervical+cancer+%28Risk+Factors%29), made into a REDCap project. Here are the steps to create a REDCap project using this data: 
 
-1. Download this [REDCap xml file](media/cervical_cancer_factors.REDCap.xml), saving it to a place you'll be able to find it (like your Downloads folder).  We suggest doing a right click on the link and choosing **Save Link As,** or **Download Linked File As.**
+1. Download this [REDCap xml file](media/CervicalCancerSubset_2026-11-30_1156.REDCap.xml), saving it to a place you'll be able to find it (like your Downloads folder).  We suggest doing a right click on the link and choosing **Save Link As,** or **Download Linked File As.**
 2. Log in to your REDCap server and choose **New Project.**
 3. Fill out the Project title, Project purpose, Assign project to Folder, and Project notes fields as you like.  We called our project "API Testing" but that's only a suggestion.
 4. Choose **Upload a REDCap project XML file** as the Project Creation option.  
