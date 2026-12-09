@@ -125,7 +125,7 @@ Some APIs allow for anonymous use.  Others require all users to be registered an
 
 **Automation**
 
-APIs are automated, which means they won't rely on you logging in manually, adding a user name and password interactively. API calls have to run without human intervention, which means you need to provide your R or Python script with credentials that show you are allowed see the data you're accessing. But obviously you don't want to put your user name and password in a script. Your user name and password might open a lot of doors at your institution, including your email, your payroll information, and your EHR access. You want to isolate **just** your access to this **particular** data, and using your all-powerful login information to access REDCap data is far too powerful.
+APIs are automated, which means they won't rely on you logging in manually, adding a user name and password interactively. API calls have to run without human intervention, which means you need to provide your script with credentials that show you are allowed see the data you're accessing. But obviously you don't want to put your user name and password in a script. Your user name and password might open a lot of doors at your institution, including your email, your payroll information, and your EHR access. You want to isolate **just** your access to this **particular** data, and using your all-powerful login information to access REDCap data is far too powerful.
 
 **Security**
 
@@ -226,7 +226,7 @@ Open your REDCap database (one that belongs to you or in which you have the abil
 
 The User Rights panel will open in the main part of your screen. Click on your user id (or your role) and choose **Edit User Privileges.** Give yourself API Export access, as shown in the image below.  For now, we'll leave API Import/Update turned off, so that you feel secure knowing you can't accidentally upload anything that could mess up your data.
 
-![List of user rights checkboxes with API Export checked.](media/api_export.png)<!-- style = "border :1px solid rgb(var(--color-highlight));" -->
+![List of user rights checkboxes with API Export checked.](media/api_export_updated.png)<!-- style = "border :1px solid rgb(var(--color-highlight));" -->
 
 **The next step depends on your version of REDCap.**  Do you see a box on the right side of your User Rights panel labeled **Privileges for Viewing and Exporting Data**?  If you do, give yourself some Data Export Rights.  We recommend **Full Data Set**, but you can choose a less privileged level of access if you're working with identified data and want to be extra careful.  Note that our sample project on cervical cancer risk factors is already de-identified.
 
@@ -248,11 +248,11 @@ So now you have the **right** to use the API, but you can't start using it just 
 
 The API token is unique to the combination of user and project. It's a code that allows access only to the data in a single project and only the data that the person who generated the API token is allowed to see.  If you have three different projects, your token is different for each one. Importantly, if you feel like you may have accidentally given your API token away, it's a good idea to regenerate it, which is a single-click operation. It makes your old token invalid and creates a new token.
 
-Soon, your API token will show up in that same API Application. It will look something like this (note, I've obscured my token – sharing this in a post like this one would be a terrible idea!).
+Soon, your API token will show up in that same API Application. It will look something like this (note that the token is obscured below, but if you'd like to see yours, just click the eye icon--just don't share!).
 
 ![Text that includes an obscured API token.](media/your_api_token.png)<!-- style = "max-width:600px;" -->
 
-You'll use this token when you request data in your R or Python script.
+You'll use this token when you request data in your R or Python script. Note that on this page you can also delete your token if you no longer need to use the API, or regenerate it if you have any reason to believe that the token has been compromised. 
 
 ### Quiz: REDCap API Token
 
@@ -362,7 +362,7 @@ Python
 
 There is a useful Python library that makes importing REDCap data into Python simpler than the code REDCap suggests.  Nevertheless, we think it's important to show you how to use the code REDCap provides, because it is reliable and reflects the current state of the REDCap API.  
 
-The Python library, PyCap, that streamlines this effort is great and seems very stable, and we provide a link to it toward the end of this module, but Python libraries depend on volunteers who keep them updated.  Therefore, we think it's useful to know how to use the basic method we'll share here, even if in the future you prefer a different approach.
+The Python library, [PyCap](https://pypi.org/project/pycap/), that streamlines this effort is great and seems very stable, but Python libraries depend on volunteers who keep them updated. Therefore, we think it's useful to know how to use the basic method we'll share here, even if in the future you prefer a different approach.
 
 </div>
 
@@ -395,7 +395,7 @@ REDCap assumes you're going to use an R script and not an R Markdown document, b
 
 There are useful R packages that make importing REDCap data into R simpler than the code REDCap suggests.  Nevertheless, we think it's important to show you how to use the code REDCap provides, because it is reliable and reflects the current state of the REDCap API.  
 
-The R packages that streamline this effort (we like REDCapR and redcapAPI) are great and seem very stable, and we provide links to them toward the end of this module, but R packages depend on volunteers who keep them updated.  Therefore, we think it's useful to know how to use the basic method we'll share here, even if in the future you prefer a different approach.
+The R packages that streamline this effort (we like [REDCapR](https://cran.r-project.org/web/packages/REDCapR/index.html) and [redcapAPI](https://cran.r-project.org/web/packages/redcapAPI/index.html)) are great and seem very stable, but just like Python libraries, R packages depend on volunteers who keep them updated. Therefore, we think it's useful to know how to use the basic method we'll share here, even if in the future you prefer a different approach.
 
 </div>
 
@@ -457,7 +457,7 @@ If you use a system like git to version control your code (which we recommend yo
 What should you do if you think your API token has been compromised?
 
 No matter how brief the exposure was, if your API token was online, you need to discard it and generate a new one.
-See the section above on [generating API tokens](#api-token) for instructions on how to get a new one.
+See the previous section on [generating API tokens](#api-token) for instructions on how to get a new one.
 
 If your REDCap project contains protected information, such as protected health information (PHI), you may need to file a breach report.
 Consult with legal and ethics support at your institution if you're not sure how the law applies to you.
@@ -465,12 +465,11 @@ Consult with legal and ethics support at your institution if you're not sure how
 </div>
 
 The example code from the REDCap API playground saves your API token in the first line of the script.
-Although this is okay if that script is saved in a secure way on your computer and will never be shared or published, it's very dangerous if you might end up sharing your code at some point (which we certainly hope you will!).
+Although this is okay if that script is saved in a secure way on your computer and will never be shared or published, it's very dangerous if you might end up sharing your code at some point (including on GitHub).
 
 **So how can you make your API token available to you when you run your script, but not have it saved anywhere where it could accidentally be shared online?**
 
 We'll walk through two strategies, one in Python and one in R.
-Feel free to just read the one in the coding language you prefer.
 
 ### Protecting your API token
 
