@@ -202,7 +202,7 @@ Just because we're not going to break any of your data doesn't mean that it's ok
 
 If you can't or don't want to use your own existing REDCap project, you can simply read through the steps, or you can clone a sample project included in this module. The sample data is a small subset of the University of California, Irvine Machine Learning Repository dataset on [cervical cancer risk factors](https://archive.ics.uci.edu/ml/datasets/Cervical+cancer+%28Risk+Factors%29), made into a REDCap project. Here are the steps to create a REDCap project using this data: 
 
-1. Download this [REDCap xml file](media/CervicalCancerSubset_2026-11-30_1156.REDCap.xml), saving it to a place you'll be able to find it (like your Downloads folder).  We suggest doing a right click on the link and choosing **Save Link As,** or **Download Linked File As.**
+1. Download this [REDCap xml file](media/CervicalCancerSubset_2026-11-30_1156.REDCap.xml), saving it to a place you'll be able to find it (like your Downloads folder). We suggest doing a right click on the link and choosing **Save Link As,** or **Download Linked File As.** If the downloaded file has the `.txt` file extension, please delete the `.txt` (the file should end in `.xml`.)
 2. Log in to your REDCap server and choose **New Project.**
 3. Fill out the Project title, Project purpose, Assign project to Folder, and Project notes fields as you like.  We called our project "API Testing" but that's only a suggestion.
 4. Choose **Upload a REDCap project XML file** as the Project Creation option.  
@@ -297,12 +297,12 @@ For now, choose **Export Records** as the API method.  This will allow you to do
 * The "Format" is "CSV" and
 * The "Type" is "flat."
 
-You don't have to change any other fields.  Leaving everything else alone means you'll download all the records (rows) and all of the forms / instruments with all of their fields (columns) into a single .csv file.
+You don't have to change any other fields. Leaving everything else alone means you'll download all the records (rows) and all of the forms / instruments with all of their fields (columns) into a single .csv file.
 
 <div class = "help">
 <b style="color: rgb(var(--color-highlight));">Troubleshooting help</b><br>
 
-Be careful not to choose `.json` as the format -- `.csv`, or **comma separated values**, is the file format you want to download!
+Be careful not to choose `.json` as the format -- `.csv`, or **comma separated values**, is the file format you want to download! However, the Errors field at the bottom can be either `.json` or `.csv`, it doesn't matter for our purposes. 
 
 </div>
 
@@ -350,7 +350,7 @@ In the tabs at the bottom of the API Playground, you'll see names of programming
 
 ![Python code from the API playground.](media/python_code.png)<!-- style = "border :1px solid rgb(var(--color-highlight));" -->
 
-We'll show you how to use Python and R in two separate sections, so you can feel free to look at either one, or both!
+We'll show you how to use the API in both Python and R in the next section. 
 
 ## REDCap API in Python and R
 
